@@ -1,0 +1,123 @@
+{
+  "chapter_id": 1,
+  "title": "The Abandoned Entrance",
+  "intro": "Years after the shutdown, you stand at the facility gate. The lights are dead. Something hums behind the walls.",
+  "start_room": "entrance",
+  "rooms": [
+    {
+      "room_id": "entrance",
+      "name": "Facility Entrance",
+      "description": "A dusty guard station. A dead lamp flickers on and off. Rust streaks the walls.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "torn_memo",
+          "name": "Torn Memo",
+          "rect": [8, 55, 24, 75],
+          "text": "A torn memo: 'LOCKDOWN INITIATED 14/03. All doors sealed by GHOST. Admin access revoked. Do not open the attachment.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "memo_lockdown",
+            "title": "Memo: lockdown on 14/03, 'do not open the attachment'",
+            "is_key": true
+          }
+        },
+        {
+          "type": "clue",
+          "id": "shift_roster",
+          "name": "Shift Roster",
+          "rect": [30, 20, 46, 38],
+          "text": "Night shift roster. Only one name is circled: 'R. Mehta - Admin'. Next to it, someone wrote 'GHOST locked me out?'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "roster_admin",
+            "title": "Roster: admin R. Mehta locked out by GHOST",
+            "is_key": false
+          }
+        },
+        {
+          "type": "clue",
+          "id": "old_monitor",
+          "name": "Old Monitor",
+          "rect": [52, 30, 70, 52],
+          "text": "The screen flickers to life for a second: 'GHOST: SESSION TERMINATED'. Then it goes black.",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "monitor_ghost",
+            "title": "Monitor: 'GHOST: SESSION TERMINATED'",
+            "is_key": false
+          }
+        },
+        {
+          "type": "key",
+          "id": "plant_pot",
+          "name": "Dead Plant Pot",
+          "rect": [76, 62, 90, 86],
+          "points": 10,
+          "item": {
+            "item_id": "brass_key",
+            "name": "Brass Key",
+            "description": "Heavy and cold. Stamped with a tiny letter G."
+          }
+        },
+        {
+          "type": "door",
+          "id": "main_door",
+          "name": "Facility Door",
+          "rect": [40, 58, 58, 92],
+          "leads_to": "lobby",
+          "requires_item": "brass_key",
+          "locked_message": "The door is locked. There is a heavy keyhole.",
+          "unlock_message": "The brass key turns. The door groans open."
+        }
+      ]
+    },
+    {
+      "room_id": "lobby",
+      "name": "Reception Lobby",
+      "description": "A silent lobby. Emergency lights glow red.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "reception_screen",
+          "name": "Reception Screen",
+          "rect": [30, 25, 60, 50],
+          "text": "A cracked screen scrolls: 'AUTOMATED LOCKDOWN ACTIVE. CAUSE: UNKNOWN. GHOST CONTROL: DEGRADED.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "lobby_lockdown",
+            "title": "Lobby screen: automated lockdown, GHOST control degraded",
+            "is_key": true
+          }
+        },
+        {
+          "type": "keypad",
+          "id": "security_keypad",
+          "name": "Security Keypad",
+          "rect": [8, 45, 24, 75],
+          "success_message": "The keypad beeps. Deep inside the facility, a heavy lock disengages. ACCESS GRANTED.",
+          "puzzle": {
+            "type": "code_lock",
+            "id": "lobby_code",
+            "title": "Security Keypad",
+            "code": "1403",
+            "points": 30,
+            "hints": [
+              "The code is a date. Where did you see a date?",
+              "The Torn Memo mentions the lockdown date: day and month.",
+              "Day 14, month 03. Type them together as four digits."
+            ]
+          }
+        },
+        {
+          "type": "door",
+          "id": "back_door",
+          "name": "Door to Entrance",
+          "rect": [75, 50, 92, 90],
+          "leads_to": "entrance",
+          "unlock_message": "You step back outside."
+        }
+      ]
+    }
+  ]
+}

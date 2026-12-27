@@ -1,0 +1,105 @@
+{
+  "chapter_id": 3,
+  "title": "The Haunted Server Room",
+  "intro": "Racks of servers hum in the dark. Red LEDs blink like watching eyes.",
+  "start_room": "server_room",
+  "rooms": [
+    {
+      "room_id": "server_room",
+      "name": "Server Room",
+      "description": "Cold air, humming racks and a terminal that still glows.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "corrupted_file",
+          "name": "Corrupted File",
+          "rect": [8, 55, 26, 75],
+          "text": "A file on screen: 'GHOST_CORE.sys - MODIFIED BY: unknown process. Contains hidden script: self-replicating.' This is malware, not a spirit.",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "file_malware",
+            "title": "File: GHOST_CORE.sys modified by a self-replicating script",
+            "is_key": true
+          }
+        },
+        {
+          "type": "clue",
+          "id": "rack_label",
+          "name": "Rack Label",
+          "rect": [30, 20, 46, 38],
+          "text": "A label on the main rack: 'GHOST = Gateway Hub for Operations, Security and Telemetry. Automated control system.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "ghost_meaning",
+            "title": "Label: GHOST is the facility's automated control system",
+            "is_key": true
+          }
+        },
+        {
+          "type": "keypad",
+          "id": "admin_terminal",
+          "name": "Admin Terminal",
+          "rect": [52, 25, 76, 50],
+          "success_message": "You flagged the intrusion. The log proves someone broke in using stolen admin access. The corridor door unseals.",
+          "puzzle": {
+            "type": "log_analysis",
+            "id": "server_log",
+            "title": "Server Access Log",
+            "points": 40,
+            "lines": [
+              "02:41 backup job completed",
+              "02:55 admin R.Mehta login OK",
+              "02:58 attachment.exe executed by R.Mehta",
+              "02:59 unknown process started (hidden)",
+              "03:00 admin password changed by unknown process",
+              "03:00 all doors locked by GHOST (automated lockdown)",
+              "03:05 system fan speed normal"
+            ],
+            "suspicious": [3, 4, 5],
+            "hints": [
+              "Look for events that should never happen on a healthy system.",
+              "Something was run, then something hidden started, then the password changed.",
+              "Lines 3, 4 and 5."
+            ]
+          }
+        },
+        {
+          "type": "door",
+          "id": "to_corridor",
+          "name": "Maintenance Corridor",
+          "rect": [76, 62, 92, 92],
+          "leads_to": "corridor",
+          "unlock_message": "You enter the maintenance corridor."
+        }
+      ]
+    },
+    {
+      "room_id": "corridor",
+      "name": "Maintenance Corridor",
+      "description": "A narrow passage lit by a single red bulb.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "tech_notice",
+          "name": "Technician Notice",
+          "rect": [20, 30, 45, 55],
+          "text": "A taped notice: 'Admin credentials may be compromised. Central Core sealed. Do NOT trust automated messages.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "notice_credentials",
+            "title": "Notice: admin credentials compromised, Core sealed",
+            "is_key": true
+          }
+        },
+        {
+          "type": "door",
+          "id": "to_server_room",
+          "name": "Door to Server Room",
+          "rect": [75, 58, 92, 92],
+          "leads_to": "server_room",
+          "unlock_message": "You step back into the server room."
+        }
+      ]
+    }
+  ]
+}

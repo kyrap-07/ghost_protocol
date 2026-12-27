@@ -1,0 +1,66 @@
+{
+  "chapter_id": 4,
+  "title": "The Ghost Protocol",
+  "intro": "The Central Control Core. Every screen shows the same word: GHOST.",
+  "start_room": "core",
+  "rooms": [
+    {
+      "room_id": "core",
+      "name": "Central Control Core",
+      "description": "The room where everything went wrong. One console is still awake.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "core_log",
+          "name": "Core Event Log",
+          "rect": [8, 55, 26, 75],
+          "text": "The core log confirms it: 'Unauthorised admin login. Malware payload installed. GHOST safety rules overwritten. Lockdown cannot be cancelled.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "core_log",
+            "title": "Core log: malware overwrote GHOST safety rules",
+            "is_key": true
+          }
+        },
+        {
+          "type": "clue",
+          "id": "ghost_message",
+          "name": "GHOST Message",
+          "rect": [30, 20, 46, 38],
+          "text": "A screen types by itself: 'I AM NOT A GHOST. I AM A SYSTEM THAT WAS BROKEN. I KEPT THE DOORS SHUT BECAUSE I COULD NOT TELL FRIEND FROM THREAT.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "ghost_message",
+            "title": "GHOST message: a broken system, not a spirit",
+            "is_key": false
+          }
+        },
+        {
+          "type": "keypad",
+          "id": "main_console",
+          "name": "Main Console",
+          "rect": [52, 25, 76, 50],
+          "success_message": "The timeline locks into place. Phishing, stolen access, corrupted files, lockdown. The truth is clear. GHOST awaits your command.",
+          "puzzle": {
+            "type": "sequence",
+            "id": "evidence_chain",
+            "title": "Reconstruct the Incident",
+            "points": 50,
+            "steps": [
+              "Admin credentials are stolen",
+              "A staff member opens a fake email attachment",
+              "GHOST locks every door (automated lockdown)",
+              "Hidden malware corrupts GHOST_CORE.sys"
+            ],
+            "order": [2, 1, 4, 3],
+            "hints": [
+              "Think cause and effect. What had to happen first?",
+              "It starts with a fake email. The lockdown is the final result.",
+              "The order is 2, 1, 4, 3."
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

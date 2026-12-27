@@ -1,0 +1,110 @@
+{
+  "chapter_id": 2,
+  "title": "The Forgotten Laboratory",
+  "intro": "The lab is silent. Dusty monitors, overturned chairs, a whiteboard covered in scribbles.",
+  "start_room": "lab",
+  "rooms": [
+    {
+      "room_id": "lab",
+      "name": "Research Laboratory",
+      "description": "Abandoned benches and cold equipment. A whiteboard still holds a message.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "audio_recorder",
+          "name": "Audio Recorder",
+          "rect": [8, 55, 24, 75],
+          "text": "A voice recording crackles: 'Another one of those strange emails came in. I opened the attachment. Now my screen is flickering and I cannot log out...'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "audio_attachment",
+            "title": "Audio log: researcher opened a strange email attachment",
+            "is_key": true
+          }
+        },
+        {
+          "type": "clue",
+          "id": "researcher_notes",
+          "name": "Researcher Notes",
+          "rect": [30, 20, 46, 38],
+          "text": "Handwritten notes: 'Files are corrupting one by one. IT says it is not a hardware fault. The whiteboard message is the name of the trick used on us. Each letter was moved forward by 3.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "notes_corruption",
+            "title": "Notes: files corrupting, whiteboard names the trick (shift 3)",
+            "is_key": false
+          }
+        },
+        {
+          "type": "keypad",
+          "id": "whiteboard",
+          "name": "Whiteboard",
+          "rect": [52, 25, 76, 50],
+          "success_message": "You decode it: PHISHING. A fake email tricked the staff. The locker behind the board clicks open.",
+          "puzzle": {
+            "type": "cipher",
+            "id": "lab_cipher",
+            "title": "Whiteboard Message",
+            "plaintext": "PHISHING",
+            "shift": 3,
+            "points": 30,
+            "hints": [
+              "This is a Caesar cipher: every letter was moved forward in the alphabet.",
+              "The researcher's notes say how many places each letter moved.",
+              "Move each letter BACK by 3. S becomes P."
+            ]
+          }
+        },
+        {
+          "type": "door",
+          "id": "to_records",
+          "name": "Door to Records Office",
+          "rect": [76, 62, 92, 92],
+          "leads_to": "records",
+          "unlock_message": "You enter the records office."
+        }
+      ]
+    },
+    {
+      "room_id": "records",
+      "name": "Records Office",
+      "description": "Filing cabinets, scattered paper and a printer that still blinks.",
+      "objects": [
+        {
+          "type": "clue",
+          "id": "email_printout",
+          "name": "Email Printout",
+          "rect": [15, 30, 40, 55],
+          "text": "A printed email: 'URGENT: Admin password expired. Open the attached file to renew.' Sender address: not a real company domain.",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "email_fake",
+            "title": "Printout: fake 'password expired' email with attachment",
+            "is_key": true
+          }
+        },
+        {
+          "type": "clue",
+          "id": "filing_cabinet",
+          "name": "Filing Cabinet",
+          "rect": [50, 30, 72, 55],
+          "text": "An incident folder is empty except for one page: 'Admin R. Mehta clicked at 2:58 AM. Lockdown began at 3:00 AM.'",
+          "points": 10,
+          "evidence": {
+            "evidence_id": "cabinet_timeline",
+            "title": "Incident page: admin clicked at 2:58 AM, lockdown at 3:00 AM",
+            "is_key": true
+          }
+        },
+        {
+          "type": "door",
+          "id": "to_lab",
+          "name": "Door to Laboratory",
+          "rect": [75, 58, 92, 92],
+          "leads_to": "lab",
+          "unlock_message": "You step back into the lab."
+        }
+      ]
+    }
+  ]
+}
